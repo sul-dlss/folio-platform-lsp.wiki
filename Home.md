@@ -7,6 +7,7 @@ After cloning the fork, be sure to set folio-org/platform-lsp as "upstream" repo
 1. Copy the tenant-assets folder from another branch: `git checkout {current branch-name}-{namespace} -- tenant-assets`
 1. Check for changes needed to Dockerfile, nginx.conf, and stripes.config.js: `git diff {current branch-name}-{namespace}`
 1. Modify stripes.modules.js, removing any modules we do not want to expose in the FOLIO UI
+1. Commit the changes and push a new branch to origin.
 
 ### Dockerfile modifications
 * Update OKAPI_URL, TENANT_ID, REGISTRY (should be folio not folioci) env vars
