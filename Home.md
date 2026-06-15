@@ -69,3 +69,10 @@ branding: {
     },
   }
 ```
+### tenant-assets/MainNav.css modifications
+We use a different navigation bar background colors for each dev/test/stage environment. Update the `--main-nav-background-color` field to the following:
+| env | rgb value |
+| --- | --- |
+| folio-dev | rgb(21, 96, 189); |
+| folio-test | rgb(0, 128, 128); |
+| folio-stage | rgb(233, 116, 81); |
