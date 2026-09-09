@@ -11,12 +11,6 @@ After cloning the fork, be sure to set folio-org/platform-lsp as "upstream" repo
 
 ### Dockerfile modifications
 * Update OKAPI_URL, TENANT_ID, REGISTRY (should be folio not folioci) env vars
-* Move `RUN yarn build output $BUILD_ARGS` to after COPY of css files:
-```
-COPY tenant-assets/MainNav.css node_modules/@folio/stripes-core/src/components/MainNav
-COPY tenant-assets/Pane.css node_modules/@folio/stripes-components/lib/Pane
-RUN yarn build output $BUILD_ARGS
-```
 * Modify the section:
 ```
 # Configure nginx and entrypoint
@@ -67,10 +61,15 @@ branding: {
     favicon: {
       src: './tenant-assets/stanford-favicon.png',
     },
+    style: {
+      mainNav: {
+        backgroundColor: 'rgb(0,0,0,.8)',
+      },
+    },
   }
 ```
-### tenant-assets/MainNav.css modifications
-We use a different navigation bar background colors for each dev/test/stage environment. Update the `--main-nav-background-color` field to the following:
+### Style modifications
+We use a different navigation bar background colors for each dev/test/stage environment. Update the `style.mainNav.backgroundColor` value to the following:
 | env | rgb value |
 | --- | --- |
 | folio-dev | rgb(21, 96, 189); |
